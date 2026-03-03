@@ -43,6 +43,21 @@ mongosh < insertOneyMany.mongodb.js
 mongosh < find.mongodb.js
 ```
 
+## Otras formas de uso (sin terminal)
+
+También puedes ejecutar estos ejemplos conectándote al servidor de MongoDB desde herramientas gráficas:
+
+- MongoDB Compass
+	- Abre Compass y conéctate a tu servidor (por ejemplo `mongodb://localhost:27017`).
+	- Ve a la base/colección que quieras usar.
+	- Abre la pestaña de `Mongosh` integrada y pega el contenido de los scripts.
+
+- VS Code + extensión oficial de MongoDB
+	- Instala la extensión `MongoDB for VS Code`.
+	- Conéctala a tu servidor MongoDB.
+	- Crea o abre un archivo `.mongodb.js` (MongoDB Playground).
+	- Ejecuta los comandos (`use`, `createCollection`, `insertOne`, `insertMany`, `find`, `findOne`) directamente desde el Playground.
+
 ## Notas
 
 - En MongoDB, `use('nombre_bd')` crea/selecciona la base de datos.
