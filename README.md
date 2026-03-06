@@ -22,6 +22,12 @@ Repositorio de práctica con ejemplos de MongoDB usando `mongosh`, desde lo más
 	- Consultas con `find()` y `findOne()`
 	- Incluye filtros por campos, búsqueda en arrays, proyecciones y ordenamiento
 
+- `updatedb.mongodb.js`
+	- Ejemplo práctico completo de `updateOne()` y `updateMany()`
+	- Crea base `negocio_demo` con colecciones `usuarios`, `productos`, `notificaciones`
+	- Inserta documentos con tipos: `string`, `int`, `double`, `bool`, `date`, `object`
+	- Incluye 5 casos reales: actualizar correo, desactivar cuenta, incrementar stock, descuento por categoría, marcar notificaciones leídas
+
 ## Requisitos
 
 - Tener MongoDB instalado y corriendo localmente
@@ -41,6 +47,7 @@ Ejecuta cualquier script con:
 mongosh < createdb.mongodb.js
 mongosh < insertOneyMany.mongodb.js
 mongosh < find.mongodb.js
+mongosh < updatedb.mongodb.js
 ```
 
 ## Otras formas de uso (sin terminal)
@@ -64,3 +71,4 @@ También puedes ejecutar estos ejemplos conectándote al servidor de MongoDB des
 - `db.createCollection('nombre')` crea una colección explícitamente.
 - `insertOne()` agrega un documento; `insertMany()` agrega varios.
 - `find()` devuelve cursores (múltiples documentos); `findOne()` devuelve solo un documento.
+- `updateOne()` modifica un solo documento; `updateMany()` modifica todos los que cumplan el filtro.
