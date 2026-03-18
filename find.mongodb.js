@@ -101,6 +101,7 @@ db.estudiantes.find({}, { _id: 0, nombre: 1, promedio: 1 });
 // ========================================
 
 // A) Obtener un solo documento que cumpla la condición
+//TU nombre aqui
 use('escuela');
 db.estudiantes.findOne({ nombre: "María Gómez" });
 

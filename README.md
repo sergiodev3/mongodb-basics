@@ -28,6 +28,40 @@ Repositorio de práctica con ejemplos de MongoDB usando `mongosh`, desde lo más
 	- Inserta documentos con tipos: `string`, `int`, `double`, `bool`, `date`, `object`
 	- Incluye 5 casos reales: actualizar correo, desactivar cuenta, incrementar stock, descuento por categoría, marcar notificaciones leídas
 
+- `query-ope-comparacion.mongodb.js`
+	- Ejemplo práctico completo de operadores de comparación en queries
+	- Crea base `tienda_online` con colección `productos` (12 documentos)
+	- Campos usados: `nombre`, `categoria`, `marca`, `precio`, `stock`, `calificacion`, `enOferta`, `garantiaMeses`
+	- Cubre los operadores: `$eq`, `$ne`, `$gt`, `$gte`, `$lt`, `$lte`, `$in`
+	- Cada operador incluye 2 casos de uso reales con escenarios de negocio
+	- Operador	Ejemplo de uso
+	$eq	Filtrar por marca exacta / garantía exacta
+	$ne	Productos sin oferta / fuera de una categoría
+	$gt	Precio mayor a $200 / calificación > 4.5
+	$gte	Stock mínimo de 100 / calificación ≥ 4.0
+	$lt	Productos < $100 / stock bajo para reabastecimiento
+	$lte	Precio hasta $150 / garantía ≤ 12 meses
+	$in	Múltiples categorías / múltiples marcas / múltiples garantías
+
+	- Sección final con consultas combinadas (múltiples operadores en una sola query)
+
+- `query-ope-logic.mongodb.js`
+	- Ejemplo práctico completo de operadores lógicos en queries
+	- Reutiliza la base `tienda_online` con colección `productos` (12 documentos)
+	- Cubre los operadores: `$and`, `$or`, `$nor`, `$not`
+	- Cada operador incluye 3 casos de uso reales con escenarios de negocio
+	- Sección final con consultas avanzadas que combinan operadores lógicos entre sí
+
+- `query-ope-evaluation.mongodb.js`
+	- Ejemplo práctico completo de operadores de evaluación en queries
+	- Crea base `consultorio_medico` con colección `pacientes` (12 documentos)
+	- Campos usados: `nombre`, `edad`, `genero`, `telefono`, `email`, `sangre`, `diagnostico`, `especialidad`, `activo`, `consultasRealizadas`, `ultimaConsulta`
+	- Cubre los operadores: `$regex`, `$text`, `$where`
+	- `$regex`: 5 casos con patrones sobre nombre, email, diagnóstico y teléfono
+	- `$text`: requiere crear un índice `text`; incluye búsqueda simple, OR, frase exacta y exclusión de palabras
+	- `$where`: evalúa expresiones JavaScript por documento; 3 casos con lógica sobre múltiples campos
+	- Sección final con consultas combinadas entre los tres operadores
+
 ## Requisitos
 
 - Tener MongoDB instalado y corriendo localmente
@@ -48,6 +82,9 @@ mongosh < createdb.mongodb.js
 mongosh < insertOneyMany.mongodb.js
 mongosh < find.mongodb.js
 mongosh < updatedb.mongodb.js
+mongosh < query-ope-comparacion.mongodb.js
+mongosh < query-ope-logic.mongodb.js
+mongosh < query-ope-evaluation.mongodb.js
 ```
 
 ## Otras formas de uso (sin terminal)
@@ -72,3 +109,6 @@ También puedes ejecutar estos ejemplos conectándote al servidor de MongoDB des
 - `insertOne()` agrega un documento; `insertMany()` agrega varios.
 - `find()` devuelve cursores (múltiples documentos); `findOne()` devuelve solo un documento.
 - `updateOne()` modifica un solo documento; `updateMany()` modifica todos los que cumplan el filtro.
+- Los operadores de comparación (`$eq`, `$ne`, `$gt`, `$gte`, `$lt`, `$lte`, `$in`) se usan dentro del filtro de `find()` para acotar resultados; se pueden combinar en un mismo documento de consulta.
+- Los operadores lógicos (`$and`, `$or`, `$nor`, `$not`) permiten componer condiciones complejas; `$not` envuelve otro operador sobre un campo, mientras que `$and`, `$or` y `$nor` reciben un array de condiciones.
+- Los operadores de evaluación permiten búsquedas avanzadas: `$regex` filtra con expresiones regulares, `$text` realiza búsqueda full-text (requiere índice `text` previo), y `$where` evalúa lógica JavaScript arbitraria por documento (usar con moderación, no usa índices).

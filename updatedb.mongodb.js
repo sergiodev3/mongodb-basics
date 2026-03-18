@@ -17,7 +17,7 @@ db.usuarios.deleteMany({});
 db.productos.deleteMany({});
 db.notificaciones.deleteMany({});
 
-// ========================================
+			// ========================================
 // DATOS INICIALES (1 documento por coleccion)
 // Incluyen: string, int, double, bool, date, object
 // ========================================
@@ -208,3 +208,4 @@ db.notificaciones.updateMany(
 db.usuarios.find({}, { _id: 0 }).pretty();
 db.productos.find({}, { _id: 0 }).sort({ sku: 1 }).pretty();
 db.notificaciones.find({}, { _id: 0 }).sort({ notificacionId: 1 }).pretty();
+
